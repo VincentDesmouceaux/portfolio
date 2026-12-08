@@ -400,7 +400,7 @@ const PROJECTS = [
       "Machine Learning / Computer Vision project",
 
     href:
-      "https://p01--thermovision-video-api--5rcbdjs6tgqv.code.run/",
+      "https://thermovision-video-api.onrender.com/",
 
     bullets: [
       "Video processing with Python, OpenCV and NumPy",
