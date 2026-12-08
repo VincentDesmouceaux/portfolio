@@ -418,7 +418,7 @@ const PROJECTS = [
       "Machine Learning / Data Science project",
 
     href:
-      "https://p01--kerozene--5rcbdjs6tgqv.code.run/",
+      "https://kerosene-flight-optimizator.onrender.com/",
 
     bullets: [
       "Aircraft fuel optimisation simulation",
