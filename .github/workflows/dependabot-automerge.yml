@@ -12,7 +12,6 @@ permissions:
 
 jobs:
   validation:
-    if: github.actor == 'dependabot[bot]'
     runs-on: ubuntu-latest
 
     steps:
@@ -54,6 +53,7 @@ jobs:
         run: npm run build --if-present
 
       - name: Dependabot metadata
+        if: github.actor == 'dependabot[bot]'
         id: metadata
         uses: dependabot/fetch-metadata@v2
         with:
