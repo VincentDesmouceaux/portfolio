@@ -38,7 +38,7 @@ jobs:
 
     env:
       CI: true
-      BASE_URL: http://127.0.0.1:3800
+      BASE_URL: http://127.0.0.1:3801
       E2E_BROWSER: ${{ matrix.browser }}
       E2E_OUTPUT: e2e-results/${{ matrix.browser }}
 
@@ -77,18 +77,27 @@ jobs:
           python -m playwright install \
             --with-deps "${E2E_BROWSER}"
 
-      - name: Start server and run E2E tests
+      - name: Install Nginx
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y nginx
+          nginx -v
+
+      - name: Start Nginx and run E2E tests
         run: |
           mkdir -p "${E2E_OUTPUT}"
 
-          python -m http.server 3800 \
-            --bind 127.0.0.1 \
-            --directory build \
+          CONFIG="${RUNNER_TEMP}/portfolio-nginx.conf"
+
+          sed "s|__BUILD_ROOT__|$PWD/build|g" \
+            tests/e2e/nginx.conf > "$CONFIG"
+
+          sudo nginx -t -c "$CONFIG"
+
+          sudo nginx -c "$CONFIG" -g 'daemon off;' \
             > "${E2E_OUTPUT}/server.log" 2>&1 &
 
-          SERVER_PID=$!
-
-          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          trap 'sudo nginx -s stop -c "$CONFIG" || true' EXIT
 
           curl --fail \
             --retry 20 \
@@ -96,6 +105,30 @@ jobs:
             --retry-delay 1 \
             "${BASE_URL}/" \
             > /dev/null
+
+          echo "HTTP server ready"
+
+          for VIDEO in build/static/media/*.mp4 build/static/media/*.webm
+          do
+            URL="${BASE_URL}/${VIDEO#build/}"
+
+            STATUS=$(curl -sS \
+              -H "Range: bytes=0-1023" \
+              -D "${E2E_OUTPUT}/range-headers.txt" \
+              -o "${E2E_OUTPUT}/range-body.bin" \
+              -w "%{http_code}" \
+              "$URL")
+
+            echo "$URL : HTTP $STATUS"
+
+            cat "${E2E_OUTPUT}/range-headers.txt"
+
+            test "$STATUS" = "206"
+
+            test "$(wc -c < "${E2E_OUTPUT}/range-body.bin")" -eq 1024
+          done
+
+          rm -f "${E2E_OUTPUT}/range-body.bin"
 
           python tests/e2e/portfolio_e2e.py
 
