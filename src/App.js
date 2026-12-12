@@ -1,3 +1,15 @@
+import AnimatedVideo from "./components/AnimatedVideo";
+import animation1Mp4 from "./assets/videos/animation-1.mp4";
+import animation1Webm from "./assets/videos/animation-1.webm";
+import animation1Poster from "./assets/videos/animation-1-poster.webp";
+import animation2Mp4 from "./assets/videos/animation-2.mp4";
+import animation2Webm from "./assets/videos/animation-2.webm";
+import animation2Poster from "./assets/videos/animation-2-poster.webp";
+
+import projectCafeWithVue from "./assets/projects/cafewithavue.webp";
+import projectSearchBar from "./assets/projects/mysearchbar.webp";
+import projectPhotographer from "./assets/projects/photographer.webp";
+import projectDeliveroo from "./assets/projects/deliveroo.webp";
 import optimizedGithub from "./assets/optimized/github.webp";
 import optimizedNashtech from "./assets/optimized/nashtech.webp";
 import optimizedVuejs from "./assets/optimized/vuejs.webp";
@@ -14,8 +26,6 @@ import optimizedPython from "./assets/optimized/python.webp";
 import optimizedMariadb from "./assets/optimized/mariadb.webp";
 import optimizedGithubSocial from "./assets/optimized/github-social.svg";
 import optimizedLinkedinSocial from "./assets/optimized/linkedin-social.svg";
-import optimizedAnimation1 from "./assets/optimized/animation-1.gif";
-import optimizedAnimation2 from "./assets/optimized/animation-2.gif";
 import html5LocalLogo from "./assets/logos/html5.svg";
 import css3LocalLogo from "./assets/logos/css3.svg";
 import airbnbLocalLogo from "./assets/logos/airbnb.svg";
@@ -50,6 +60,10 @@ const localLogoDimensions = {
 
 
 const localImageDimensions = {
+  [projectCafeWithVue]: { width: 960, height: 600 },
+  [projectSearchBar]: { width: 960, height: 600 },
+  [projectPhotographer]: { width: 960, height: 600 },
+  [projectDeliveroo]: { width: 960, height: 600 },
   [optimizedGithub]: imageDimensions["/media/github.webp"],
   [optimizedNashtech]: imageDimensions["/media/nashtech.webp"],
   [optimizedVuejs]: imageDimensions["/media/vuejs.webp"],
@@ -66,8 +80,6 @@ const localImageDimensions = {
   [optimizedMariadb]: imageDimensions["/media/mariadb.webp"],
   [optimizedGithubSocial]: imageDimensions["/media/github-social.svg"],
   [optimizedLinkedinSocial]: imageDimensions["/media/linkedin-social.svg"],
-  [optimizedAnimation1]: imageDimensions["/media/animation-1.gif"],
-  [optimizedAnimation2]: imageDimensions["/media/animation-2.gif"],
   [vscodeLogo]: { width: 128, height: 128 },
   [nodejsLogo]: { width: 128, height: 128 },
   [mernLogo]: { width: 400, height: 120 },
@@ -530,6 +542,8 @@ const PROJECTS = [
     href:
       "https://cafewithavue.netlify.app/",
 
+    image: projectCafeWithVue,
+
     bullets: [
       "Using the Vue.js framework",
       "Data recovery",
@@ -544,6 +558,8 @@ const PROJECTS = [
 
     href:
       "https://mysearchbar-vd.netlify.app/",
+
+    image: projectSearchBar,
 
     bullets: [
       "Operation of three APIs",
@@ -560,6 +576,8 @@ const PROJECTS = [
     href:
       "https://photographer-by-vd.netlify.app/",
 
+    image: projectPhotographer,
+
     bullets: [
       "Mastery of the basics of HTML5 and CSS3",
     ],
@@ -572,6 +590,8 @@ const PROJECTS = [
 
     href:
       "https://deliveroo-by-vincent.netlify.app/",
+
+    image: projectDeliveroo,
 
     bullets: [
       "Data recovery",
@@ -1146,24 +1166,26 @@ function App() {
 
             <div className="about-gifs">
 
-              <RemoteImg
-                className="gif"
-                src={optimizedAnimation2}
-                alt="Computer animation"
-                fallbackSrc={logoPlaceholder(
-                  "computer gif"
-                )}
-                fit="cover"
+              <AnimatedVideo
+                label="Computer animation"
+                poster={animation2Poster}
+                width={420}
+                height={375}
+                sources={[
+                  { src: animation2Webm, type: "video/webm" },
+                  { src: animation2Mp4, type: "video/mp4" },
+                ]}
               />
 
-              <RemoteImg
-                className="gif"
-                src={optimizedAnimation1}
-                alt="Developer animation"
-                fallbackSrc={logoPlaceholder(
-                  "developer gif"
-                )}
-                fit="cover"
+              <AnimatedVideo
+                label="Developer animation"
+                poster={animation1Poster}
+                width={480}
+                height={328}
+                sources={[
+                  { src: animation1Mp4, type: "video/mp4" },
+                  { src: animation1Webm, type: "video/webm" },
+                ]}
               />
 
             </div>
