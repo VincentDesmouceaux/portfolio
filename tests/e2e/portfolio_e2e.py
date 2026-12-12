@@ -56,6 +56,8 @@ with sync_playwright() as playwright:
 
         page = context.new_page()
 
+        page.on("console", lambda message: print("[BROWSER CONSOLE]", message.type, message.text) if "[AnimatedVideo]" in message.text else None)
+
         page.on(
             "pageerror",
             lambda error: errors.append(str(error))
@@ -124,7 +126,47 @@ with sync_playwright() as playwright:
                                 resolve(true);
                             } else if (Date.now() > deadline) {
                                 clearInterval(timer);
-                                reject(new Error("Playback timeout"));
+                                const diagnostics = {
+                                    currentSrc: video.currentSrc,
+                                    readyState: video.readyState,
+                                    networkState: video.networkState,
+                                    paused: video.paused,
+                                    ended: video.ended,
+                                    muted: video.muted,
+                                    defaultMuted: video.defaultMuted,
+                                    currentTime: video.currentTime,
+                                    duration: video.duration,
+                                    videoWidth: video.videoWidth,
+                                    videoHeight: video.videoHeight,
+                                    connected: video.isConnected,
+                                    error: video.error ? {
+                                        code: video.error.code,
+                                        message: video.error.message
+                                    } : null,
+                                    sources: Array.from(
+                                        video.querySelectorAll("source")
+                                    ).map(source => ({
+                                        src: source.src,
+                                        type: source.type,
+                                        support: video.canPlayType(source.type)
+                                    })),
+                                    codecs: {
+                                        h264: video.canPlayType(
+                                            'video/mp4; codecs="avc1.64001f"'
+                                        ),
+                                        vp9: video.canPlayType(
+                                            'video/webm; codecs="vp9"'
+                                        ),
+                                        vp8: video.canPlayType(
+                                            'video/webm; codecs="vp8"'
+                                        )
+                                    }
+                                };
+
+                                reject(new Error(
+                                    "Playback timeout: " +
+                                    JSON.stringify(diagnostics)
+                                ));
                             }
                         }, 100);
                     })

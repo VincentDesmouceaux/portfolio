@@ -68,7 +68,15 @@ export default function AnimatedVideo({
     if (!video) return;
 
     if (shouldPlay) {
-      video.play()?.catch(() => {});
+      video.play()?.catch((error) => {
+        console.warn("[AnimatedVideo] Playback rejected", {
+          name: error.name,
+          message: error.message,
+          source: video.currentSrc,
+          readyState: video.readyState,
+          networkState: video.networkState,
+        });
+      });
     } else {
       video.pause();
     }

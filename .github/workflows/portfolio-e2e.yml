@@ -77,6 +77,36 @@ jobs:
           python -m playwright install \
             --with-deps "${E2E_BROWSER}"
 
+      - name: Diagnose WebKit multimedia environment
+        if: matrix.browser == 'webkit'
+        run: |
+          echo "===== OPERATING SYSTEM ====="
+          cat /etc/os-release
+
+          echo "===== GSTREAMER PACKAGES ====="
+          dpkg -l | grep -Ei 'gstreamer|libavcodec|libvpx' || true
+
+          echo "===== GSTREAMER DECODERS ====="
+
+          if command -v gst-inspect-1.0 >/dev/null 2>&1
+          then
+            gst-inspect-1.0 --version
+
+            for DECODER in avdec_h264 avdec_vp9 vp9dec vp8dec
+            do
+              echo "===== $DECODER ====="
+
+              if gst-inspect-1.0 "$DECODER" >/dev/null 2>&1
+              then
+                echo "AVAILABLE: $DECODER"
+              else
+                echo "UNAVAILABLE: $DECODER"
+              fi
+            done
+          else
+            echo "gst-inspect-1.0 unavailable"
+          fi
+
       - name: Install Nginx
         run: |
           sudo apt-get update
