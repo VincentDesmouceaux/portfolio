@@ -1,5 +1,89 @@
+import AnimatedVideo from "./components/AnimatedVideo";
+import animation1Mp4 from "./assets/videos/animation-1.mp4";
+import animation1Webm from "./assets/videos/animation-1.webm";
+import animation1Poster from "./assets/videos/animation-1-poster.webp";
+import animation2Mp4 from "./assets/videos/animation-2.mp4";
+import animation2Webm from "./assets/videos/animation-2.webm";
+import animation2Poster from "./assets/videos/animation-2-poster.webp";
+
+import projectCafeWithVue from "./assets/projects/cafewithavue.webp";
+import projectSearchBar from "./assets/projects/mysearchbar.webp";
+import projectPhotographer from "./assets/projects/photographer.webp";
+import projectDeliveroo from "./assets/projects/deliveroo.webp";
+import optimizedGithub from "./assets/optimized/github.webp";
+import optimizedNashtech from "./assets/optimized/nashtech.webp";
+import optimizedVuejs from "./assets/optimized/vuejs.webp";
+import optimizedGstatic from "./assets/optimized/gstatic.jpg";
+import optimizedFlask from "./assets/optimized/flask.png";
+import optimizedAvatar from "./assets/optimized/avatar.webp";
+import optimizedDjango from "./assets/optimized/django.png";
+import optimizedPostman from "./assets/optimized/postman.webp";
+import optimizedPm2 from "./assets/optimized/pm2.webp";
+import optimizedJsx from "./assets/optimized/jsx.webp";
+import optimizedPayment from "./assets/optimized/payment.webp";
+import optimizedXquartz from "./assets/optimized/xquartz.webp";
+import optimizedPython from "./assets/optimized/python.webp";
+import optimizedMariadb from "./assets/optimized/mariadb.webp";
+import optimizedGithubSocial from "./assets/optimized/github-social.svg";
+import optimizedLinkedinSocial from "./assets/optimized/linkedin-social.svg";
+import html5LocalLogo from "./assets/logos/html5.svg";
+import css3LocalLogo from "./assets/logos/css3.svg";
+import airbnbLocalLogo from "./assets/logos/airbnb.svg";
+import javascriptLocalLogo from "./assets/logos/javascript.png";
+import android_studioLocalLogo from "./assets/logos/android-studio.svg";
+import mongodbLocalLogo from "./assets/logos/mongodb.svg";
+import phpmyadminLocalLogo from "./assets/logos/phpmyadmin.png";
+import reactLocalLogo from "./assets/logos/react.svg";
+import cloudinaryLocalLogo from "./assets/logos/cloudinary.png";
+import netlifyLocalLogo from "./assets/logos/netlify.svg";
+import axiosLocalLogo from "./assets/logos/axios.svg";
 import React from "react";
 import "./App.css";
+import imageDimensions from "./imageDimensions.json";
+import vscodeLogo from "./assets/logos/vscode.svg";
+import nodejsLogo from "./assets/logos/nodejs.svg";
+import mernLogo from "./assets/logos/mern.svg";
+
+const localLogoDimensions = {
+  [html5LocalLogo]: imageDimensions["/media/html5.svg"],
+  [css3LocalLogo]: imageDimensions["/media/css3.svg"],
+  [airbnbLocalLogo]: imageDimensions["/media/airbnb.svg"],
+  [javascriptLocalLogo]: imageDimensions["/media/javascript.png"],
+  [android_studioLocalLogo]: imageDimensions["/media/android-studio.svg"],
+  [mongodbLocalLogo]: imageDimensions["/media/mongodb.svg"],
+  [phpmyadminLocalLogo]: imageDimensions["/media/phpmyadmin.png"],
+  [reactLocalLogo]: imageDimensions["/media/react.svg"],
+  [cloudinaryLocalLogo]: imageDimensions["/media/cloudinary.png"],
+  [netlifyLocalLogo]: imageDimensions["/media/netlify.svg"],
+  [axiosLocalLogo]: imageDimensions["/media/axios.svg"],
+};
+
+
+const localImageDimensions = {
+  [projectCafeWithVue]: { width: 960, height: 600 },
+  [projectSearchBar]: { width: 960, height: 600 },
+  [projectPhotographer]: { width: 960, height: 600 },
+  [projectDeliveroo]: { width: 960, height: 600 },
+  [optimizedGithub]: imageDimensions["/media/github.webp"],
+  [optimizedNashtech]: imageDimensions["/media/nashtech.webp"],
+  [optimizedVuejs]: imageDimensions["/media/vuejs.webp"],
+  [optimizedGstatic]: imageDimensions["/media/gstatic.jpg"],
+  [optimizedFlask]: imageDimensions["/media/flask.png"],
+  [optimizedAvatar]: imageDimensions["/media/avatar.webp"],
+  [optimizedDjango]: imageDimensions["/media/django.png"],
+  [optimizedPostman]: imageDimensions["/media/postman.webp"],
+  [optimizedPm2]: imageDimensions["/media/pm2.webp"],
+  [optimizedJsx]: imageDimensions["/media/jsx.webp"],
+  [optimizedPayment]: imageDimensions["/media/payment.webp"],
+  [optimizedXquartz]: imageDimensions["/media/xquartz.webp"],
+  [optimizedPython]: imageDimensions["/media/python.webp"],
+  [optimizedMariadb]: imageDimensions["/media/mariadb.webp"],
+  [optimizedGithubSocial]: imageDimensions["/media/github-social.svg"],
+  [optimizedLinkedinSocial]: imageDimensions["/media/linkedin-social.svg"],
+  [vscodeLogo]: { width: 128, height: 128 },
+  [nodejsLogo]: { width: 128, height: 128 },
+  [mernLogo]: { width: 400, height: 120 },
+};
 
 /* =========================================================
    HELPERS
@@ -39,7 +123,7 @@ const createProject = ({
    REUSABLE COMPONENTS
    ========================================================= */
 
-function RemoteImg({
+export function RemoteImg({
   src,
   alt,
   fallbackSrc,
@@ -47,16 +131,31 @@ function RemoteImg({
   style,
   fit = "contain",
   loading = "lazy",
+  width,
+  height,
 }) {
+  const dimensions = localLogoDimensions[src] ||
+    localImageDimensions[src] ||
+    imageDimensions[src] ||
+    imageDimensions["/" + src.split("/").slice(-2).join("/")] ||
+    {};
+
+  const imageWidth = width || dimensions.width;
+  const imageHeight = height || dimensions.height;
+
   const handleError = (event) => {
     if (!fallbackSrc) return;
 
     const image = event.currentTarget;
 
-    if (image.src === fallbackSrc) return;
+    const fallbackUrl = new URL(
+      fallbackSrc,
+      document.baseURI
+    ).href;
 
-    image.onerror = null;
-    image.src = fallbackSrc;
+    if (image.src === fallbackUrl) return;
+
+    image.src = fallbackUrl;
   };
 
   return (
@@ -64,8 +163,15 @@ function RemoteImg({
       src={src}
       alt={alt}
       className={className}
-      style={style}
+      style={{
+        ...style,
+        ...(imageWidth && imageHeight
+          ? { aspectRatio: `${imageWidth} / ${imageHeight}` }
+          : {}),
+      }}
       loading={loading}
+      width={imageWidth}
+      height={imageHeight}
       decoding="async"
       referrerPolicy="no-referrer"
       onError={handleError}
@@ -275,7 +381,7 @@ const PROFILE = {
   ],
 
   avatarUrl:
-    "https://github.com/VincentDesmouceaux.png",
+    optimizedAvatar,
 
   avatarFallback:
     "https://ui-avatars.com/api/?name=Vincent+Desmouceaux&background=0b0b2a&color=ffffff&size=240",
@@ -436,6 +542,8 @@ const PROJECTS = [
     href:
       "https://cafewithavue.netlify.app/",
 
+    image: projectCafeWithVue,
+
     bullets: [
       "Using the Vue.js framework",
       "Data recovery",
@@ -450,6 +558,8 @@ const PROJECTS = [
 
     href:
       "https://mysearchbar-vd.netlify.app/",
+
+    image: projectSearchBar,
 
     bullets: [
       "Operation of three APIs",
@@ -466,6 +576,8 @@ const PROJECTS = [
     href:
       "https://photographer-by-vd.netlify.app/",
 
+    image: projectPhotographer,
+
     bullets: [
       "Mastery of the basics of HTML5 and CSS3",
     ],
@@ -478,6 +590,8 @@ const PROJECTS = [
 
     href:
       "https://deliveroo-by-vincent.netlify.app/",
+
+    image: projectDeliveroo,
 
     bullets: [
       "Data recovery",
@@ -554,7 +668,7 @@ const PROJECTS = [
     type: "Full-Stack project",
 
     image:
-      "https://upload.wikimedia.org/wikipedia/commons/6/69/Airbnb_Logo_B%C3%A9lo.svg",
+      airbnbLocalLogo,
 
     imageFit: "contain",
 
@@ -577,7 +691,7 @@ const PROJECTS = [
 const TECHNOLOGIES = [
   {
     src:
-      "https://www.logiquetechno.com/wp-content/uploads/2022/12/logo-python-1024x576.png",
+      optimizedPython,
 
     alt: "Python",
 
@@ -591,7 +705,7 @@ const TECHNOLOGIES = [
 
   {
     src:
-      "https://raw.githubusercontent.com/Unitech/pm2/master/pres/pm2-v4.png",
+      optimizedPm2,
 
     alt: "PM2",
 
@@ -605,7 +719,7 @@ const TECHNOLOGIES = [
 
   {
     src:
-      "https://i0.wp.com/www.opengis.ch/wp-content/uploads/2020/04/django-python-logo.png?w=500&ssl=1",
+      optimizedDjango,
 
     alt: "Django",
 
@@ -619,7 +733,7 @@ const TECHNOLOGIES = [
 
   {
     src:
-      "https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg",
+      reactLocalLogo,
 
     alt: "React",
 
@@ -631,7 +745,7 @@ const TECHNOLOGIES = [
 
   {
     src:
-      "https://upload.wikimedia.org/wikipedia/commons/9/93/MongoDB_Logo.svg",
+      mongodbLocalLogo,
 
     alt: "MongoDB",
 
@@ -643,7 +757,7 @@ const TECHNOLOGIES = [
 
   {
     src:
-      "https://cdn.icon-icons.com/icons2/2415/PNG/512/vuejs_original_wordmark_logo_icon_146305.png",
+      optimizedVuejs,
 
     alt: "Vue.js",
 
@@ -655,7 +769,7 @@ const TECHNOLOGIES = [
 
   {
     src:
-      "https://raw.githubusercontent.com/jsx-ir/logo/master/jsx.png",
+      optimizedJsx,
 
     alt: "JSX",
 
@@ -667,7 +781,7 @@ const TECHNOLOGIES = [
 
   {
     src:
-      "https://blog.nashtechglobal.com/wp-content/uploads/2025/08/image-33-1024x576.png",
+      optimizedNashtech,
 
     alt: "Expo",
 
@@ -679,7 +793,7 @@ const TECHNOLOGIES = [
 
   {
     src:
-      "https://1000logos.net/wp-content/uploads/2021/05/GitHub-logo.png",
+      optimizedGithub,
 
     alt: "GitHub",
 
@@ -691,7 +805,7 @@ const TECHNOLOGIES = [
 
   {
     src:
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Visual_Studio_Code_1.35_icon.svg/1200px-Visual_Studio_Code_1.35_icon.svg.png",
+      vscodeLogo,
 
     alt: "Visual Studio Code",
 
@@ -703,7 +817,7 @@ const TECHNOLOGIES = [
 
   {
     src:
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Node.js_logo.svg/langfr-1024px-Node.js_logo.svg.png",
+      nodejsLogo,
 
     alt: "Node.js",
 
@@ -715,7 +829,7 @@ const TECHNOLOGIES = [
 
   {
     src:
-      "https://upload.wikimedia.org/wikipedia/commons/b/b8/Netlify_logo.svg",
+      netlifyLocalLogo,
 
     alt: "Netlify",
 
@@ -727,7 +841,7 @@ const TECHNOLOGIES = [
 
   {
     src:
-      "https://sabbiabianca.fr/wp-content/uploads/2020/12/paiement-securise-caymeric.png",
+      optimizedPayment,
 
     alt: "Stripe",
 
@@ -739,7 +853,7 @@ const TECHNOLOGIES = [
 
   {
     src:
-      "https://upload.wikimedia.org/wikipedia/commons/b/b0/Cloudinary_logo_blue_0720_2x.png",
+      cloudinaryLocalLogo,
 
     alt: "Cloudinary",
 
@@ -751,7 +865,7 @@ const TECHNOLOGIES = [
 
   {
     src:
-      "https://upload.wikimedia.org/wikipedia/commons/9/92/Android_Studio_Trademark.svg",
+      android_studioLocalLogo,
 
     alt: "Android Studio",
 
@@ -763,7 +877,7 @@ const TECHNOLOGIES = [
 
   {
     src:
-      "https://logos-download.com/wp-content/uploads/2020/06/Postman_Logo.png",
+      optimizedPostman,
 
     alt: "Postman",
 
@@ -775,7 +889,7 @@ const TECHNOLOGIES = [
 
   {
     src:
-      "https://upload.wikimedia.org/wikipedia/commons/d/d1/Axios_%28computer_library%29_logo.svg",
+      axiosLocalLogo,
 
     alt: "Axios",
 
@@ -787,7 +901,7 @@ const TECHNOLOGIES = [
 
   {
     src:
-      "https://upload.wikimedia.org/wikipedia/commons/6/6a/JavaScript-logo.png",
+      javascriptLocalLogo,
 
     alt: "JavaScript",
 
@@ -799,7 +913,7 @@ const TECHNOLOGIES = [
 
   {
     src:
-      "https://upload.wikimedia.org/wikipedia/commons/3/38/HTML5_Badge.svg",
+      html5LocalLogo,
 
     alt: "HTML5",
 
@@ -811,7 +925,7 @@ const TECHNOLOGIES = [
 
   {
     src:
-      "https://upload.wikimedia.org/wikipedia/commons/6/62/CSS3_logo.svg",
+      css3LocalLogo,
 
     alt: "CSS3",
 
@@ -823,7 +937,7 @@ const TECHNOLOGIES = [
 
   {
     src:
-      "https://flask-fr.readthedocs.io/_images/flask-logo.png",
+      optimizedFlask,
 
     alt: "Flask",
 
@@ -835,7 +949,7 @@ const TECHNOLOGIES = [
 
   {
     src:
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZH3UFCZ7zd0NUhS80jxTYqgS892f2yp7UKA&s",
+      optimizedGstatic,
 
     alt: "Northflank",
 
@@ -847,7 +961,7 @@ const TECHNOLOGIES = [
 
   {
     src:
-      "https://www.bocasay.com/wp-content/uploads/2020/03/MERN-stack.png",
+      mernLogo,
 
     alt: "MERN Stack",
 
@@ -859,7 +973,7 @@ const TECHNOLOGIES = [
 
   {
     src:
-      "https://www.okoone.com/wp-content/uploads/2024/06/mariaDB-logo.png",
+      optimizedMariadb,
 
     alt: "MariaDB",
 
@@ -871,7 +985,7 @@ const TECHNOLOGIES = [
 
   {
     src:
-      "https://upload.wikimedia.org/wikipedia/commons/9/95/PhpMyAdmin_logo.png",
+      phpmyadminLocalLogo,
 
     alt: "phpMyAdmin",
 
@@ -883,7 +997,7 @@ const TECHNOLOGIES = [
 
   {
     src:
-      "https://static.macupdate.com/products/26593/l/xquartz-logo.webp?v=1670848209",
+      optimizedXquartz,
 
     alt: "XQuartz",
 
@@ -920,13 +1034,13 @@ const CONTACT = {
 
   icons: {
     mail:
-      "https://www.svgrepo.com/show/522935/mail.svg",
+      `${process.env.PUBLIC_URL}/icons/mail.svg`,
 
     linkedin:
-      "https://www.svgrepo.com/show/521725/linkedin.svg",
+      optimizedLinkedinSocial,
 
     github:
-      "https://www.svgrepo.com/show/512317/github-142.svg",
+      optimizedGithubSocial,
   },
 };
 
@@ -964,6 +1078,8 @@ function App() {
               fallbackSrc={PROFILE.avatarFallback}
               fit="cover"
               loading="eager"
+              width={190}
+              height={190}
             />
           </div>
 
@@ -1050,24 +1166,26 @@ function App() {
 
             <div className="about-gifs">
 
-              <RemoteImg
-                className="gif"
-                src="https://media.giphy.com/media/xT9IgzoKnwFNmISR8I/giphy.gif"
-                alt="Computer animation"
-                fallbackSrc={logoPlaceholder(
-                  "computer gif"
-                )}
-                fit="cover"
+              <AnimatedVideo
+                label="Computer animation"
+                poster={animation2Poster}
+                width={420}
+                height={375}
+                sources={[
+                  { src: animation2Webm, type: "video/webm" },
+                  { src: animation2Mp4, type: "video/mp4" },
+                ]}
               />
 
-              <RemoteImg
-                className="gif"
-                src="https://media.giphy.com/media/WUlplcMpOCEmTGBtBW/giphy.gif"
-                alt="Developer animation"
-                fallbackSrc={logoPlaceholder(
-                  "developer gif"
-                )}
-                fit="cover"
+              <AnimatedVideo
+                label="Developer animation"
+                poster={animation1Poster}
+                width={480}
+                height={328}
+                sources={[
+                  { src: animation1Mp4, type: "video/mp4" },
+                  { src: animation1Webm, type: "video/webm" },
+                ]}
               />
 
             </div>

@@ -413,7 +413,7 @@ img {
 .project-type {
   margin: 0 0 18px;
 
-  color: #74779a;
+  color: #626582;
 
   font-size: 0.85rem;
   font-weight: 600;
@@ -639,4 +639,73 @@ img {
 
 .tech-link:hover .tech-logo {
   transform: translateY(-4px) scale(1.03);
+}
+
+/* Stable technology logo dimensions */
+
+.tech-link {
+  width: 155px;
+  height: 85px;
+  flex-shrink: 0;
+}
+
+.tech-link .tech-logo {
+  box-sizing: border-box;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.tech-logos-primary .tech-link {
+  width: 175px;
+  height: 100px;
+}
+
+@media (max-width: 560px) {
+  .tech-link,
+  .tech-logos-primary .tech-link {
+    width: 125px;
+    height: 70px;
+  }
+}
+
+/* Optimized video animations */
+
+.animated-video {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  min-height: 160px;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid #e2e3ec;
+}
+
+.animated-video video,
+.animated-video img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.animation-control {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #ffffff;
+  border-radius: 50%;
+  background: #1a1f36;
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.animation-control:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
 }
