@@ -103,7 +103,7 @@ test("loads and plays the video when visible", () => {
   expect(video).toHaveAttribute("poster", props.poster);
   expect(video).toHaveAttribute("loop");
   expect(video).toHaveAttribute("playsinline");
-  expect(video).toHaveAttribute("preload", "none");
+  expect(video).toHaveAttribute("preload", "metadata");
   expect(video.muted).toBe(true);
   expect(play).toHaveBeenCalled();
 });

@@ -97,7 +97,7 @@ export default function AnimatedVideo({
           muted
           loop
           playsInline
-          preload="none"
+          preload="metadata"
           aria-label={label}
         >
           {sources.map(({ src, type }) => (
