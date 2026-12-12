@@ -25,7 +25,7 @@ jobs:
   browser-validation:
     name: E2E (${{ matrix.browser }})
 
-    runs-on: ubuntu-24.04
+    runs-on: ${{ matrix.browser == 'webkit' && 'macos-latest' || 'ubuntu-24.04' }}
 
     timeout-minutes: 20
 
@@ -74,11 +74,14 @@ jobs:
 
       - name: Install browser and system dependencies
         run: |
-          python -m playwright install \
-            --with-deps "${E2E_BROWSER}"
+          if [ "$RUNNER_OS" = "Linux" ]; then
+            python -m playwright install --with-deps "${E2E_BROWSER}"
+          else
+            python -m playwright install "${E2E_BROWSER}"
+          fi
 
       - name: Diagnose WebKit multimedia environment
-        if: matrix.browser == 'webkit'
+        if: runner.os == 'Linux' && matrix.browser == 'webkit'
         run: |
           echo "===== OPERATING SYSTEM ====="
           cat /etc/os-release
@@ -109,8 +112,12 @@ jobs:
 
       - name: Install Nginx
         run: |
-          sudo apt-get update
-          sudo apt-get install -y nginx
+          if [ "$RUNNER_OS" = "Linux" ]; then
+            sudo apt-get update
+            sudo apt-get install -y nginx
+          else
+            brew install nginx
+          fi
           nginx -v
 
       - name: Start Nginx and run E2E tests
