@@ -87,24 +87,36 @@ jobs:
         run: |
           mkdir -p "${E2E_OUTPUT}"
 
-          CONFIG="${RUNNER_TEMP}/portfolio-nginx.conf"
+          NGINX_DIR="${RUNNER_TEMP}/portfolio-nginx"
+
+          mkdir -p "$NGINX_DIR"
+
+          CONFIG="$NGINX_DIR/nginx.conf"
 
           sed "s|__BUILD_ROOT__|$PWD/build|g" \
             tests/e2e/nginx.conf > "$CONFIG"
 
-          sudo nginx -t -c "$CONFIG"
+          test -r "$PWD/build/index.html"
 
-          sudo nginx -c "$CONFIG" -g 'daemon off;' \
+          nginx -t -p "$NGINX_DIR/" -c "$CONFIG"
+
+          nginx -p "$NGINX_DIR/" -c "$CONFIG" -g 'daemon off;' \
             > "${E2E_OUTPUT}/server.log" 2>&1 &
 
-          trap 'sudo nginx -s stop -c "$CONFIG" || true' EXIT
+          NGINX_PID=$!
 
-          curl --fail \
-            --retry 20 \
+          trap 'kill "$NGINX_PID" 2>/dev/null || true' EXIT
+
+          if ! curl --fail --silent --show-error \
+            --retry 10 \
             --retry-connrefused \
             --retry-delay 1 \
             "${BASE_URL}/" \
             > /dev/null
+          then
+            cat "${E2E_OUTPUT}/server.log"
+            exit 1
+          fi
 
           echo "HTTP server ready"
 
