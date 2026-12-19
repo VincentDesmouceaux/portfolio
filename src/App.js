@@ -1,3 +1,9 @@
+import rawgOriginalImage from "./assets/projects/rawg-original.png";
+import netflixOriginalImage from "./assets/projects/netflix-original.png";
+
+import renderLocalLogo from "./assets/logos/render-local.svg";
+import huggingFaceLocalLogo from "./assets/logos/huggingface-local.svg";
+
 import agrirecoImage from "./assets/projects/agrireco-preview.webp";
 import keroseneImage from "./assets/projects/kerosene.webp";
 import thermovisionImage from "./assets/projects/thermovision.webp";
@@ -48,6 +54,8 @@ import nodejsLogo from "./assets/logos/nodejs.svg";
 import mernLogo from "./assets/logos/mern.svg";
 
 const localLogoDimensions = {
+  [renderLocalLogo]: { width: 240, height: 240 },
+  [huggingFaceLocalLogo]: { width: 95, height: 88 },
   [html5LocalLogo]: imageDimensions["/media/html5.svg"],
   [css3LocalLogo]: imageDimensions["/media/css3.svg"],
   [airbnbLocalLogo]: imageDimensions["/media/airbnb.svg"],
@@ -63,6 +71,9 @@ const localLogoDimensions = {
 
 
 const localImageDimensions = {
+  [rawgOriginalImage]: { width: 3386, height: 1734 },
+  [netflixOriginalImage]: { width: 3394, height: 1750 },
+  [agrirecoImage]: { width: 3438, height: 1926 },
   [keroseneImage]: { width: 1536, height: 860 },
   [thermovisionImage]: { width: 3418, height: 1914 },
   [projectCafeWithVue]: { width: 960, height: 600 },
@@ -97,15 +108,38 @@ const localImageDimensions = {
 const thumb = (url) =>
   `https://s.wordpress.com/mshots/v1/${encodeURIComponent(url)}?w=1200`;
 
+const localPlaceholder = (label, width, height) => {
+  const safeLabel = String(label).replace(
+    /[&<>"']/g,
+    (character) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&apos;",
+    })[character]
+  );
+
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg"
+    width="${width}" height="${height}"
+    viewBox="0 0 ${width} ${height}">
+    <rect width="100%" height="100%" fill="#e6e9f5"/>
+    <text x="50%" y="50%"
+      dominant-baseline="middle"
+      text-anchor="middle"
+      font-family="Arial, sans-serif"
+      font-size="${Math.round(width / 22)}"
+      fill="#1a1f36">${safeLabel}</text>
+  </svg>`;
+
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+};
+
 const placeholder = (label) =>
-  `https://dummyimage.com/1200x700/e6e9f5/1a1f36.png&text=${encodeURIComponent(
-    label
-  )}`;
+  localPlaceholder(label, 1200, 700);
 
 const logoPlaceholder = (label) =>
-  `https://dummyimage.com/400x220/f4f6ff/1a1f36.png&text=${encodeURIComponent(
-    label
-  )}`;
+  localPlaceholder(label, 400, 220);
 
 const createProject = ({
   title,
@@ -663,6 +697,7 @@ const PROJECTS = [
       "Photo carousel",
       "Operation of an API",
     ],
+    image: netflixOriginalImage,
   }),
 
   createProject({
@@ -698,6 +733,7 @@ const PROJECTS = [
       "Search bar",
       "Filters",
     ],
+    image: rawgOriginalImage,
   }),
 
   createProject({
@@ -728,7 +764,7 @@ const PROJECTS = [
 
 const TECHNOLOGIES = [
   {
-    src: "https://mms.businesswire.com/media/20261104661760/en/2958104/22/Render_logo_-_Black.jpg",
+    src: renderLocalLogo,
     alt: "Render",
     href: "https://render.com/",
     h: 110,
@@ -736,7 +772,7 @@ const TECHNOLOGIES = [
 
 
   {
-    src: "https://www.ibm.com/content/dam/worldwide-content/creative-assets/s-migr/ul/g/81/11/huggingface-logo-venture.png",
+    src: huggingFaceLocalLogo,
     alt: "Hugging Face",
     href: "https://huggingface.co/",
     h: 110,
