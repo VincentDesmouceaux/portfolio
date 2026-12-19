@@ -1,3 +1,6 @@
+import agrirecoImage from "./assets/projects/agrireco-preview.webp";
+import keroseneImage from "./assets/projects/kerosene.webp";
+import thermovisionImage from "./assets/projects/thermovision.webp";
 import AnimatedVideo from "./components/AnimatedVideo";
 import animation1Mp4 from "./assets/videos/animation-1.mp4";
 import animation1Webm from "./assets/videos/animation-1.webm";
@@ -60,6 +63,8 @@ const localLogoDimensions = {
 
 
 const localImageDimensions = {
+  [keroseneImage]: { width: 1536, height: 860 },
+  [thermovisionImage]: { width: 3418, height: 1914 },
   [projectCafeWithVue]: { width: 960, height: 600 },
   [projectSearchBar]: { width: 960, height: 600 },
   [projectPhotographer]: { width: 960, height: 600 },
@@ -498,6 +503,33 @@ const EXPERIENCE = [
    ========================================================= */
 
 const PROJECTS = [
+
+  createProject({
+    title: "AgriReco – Agricultural Recommendation System",
+
+    type: "Machine Learning / Data Science / MLOps project",
+
+    href: "https://agrireco-p12.streamlit.app/",
+
+    image: agrirecoImage,
+
+    imageFit: "cover",
+
+    bullets: [
+      "Agricultural crop yield prediction in tonnes per hectare",
+      "Crop recommendation based on estimated agricultural yields",
+      "Historical agricultural and climate data analysis",
+      "Rainfall, temperature and agricultural input integration",
+      "Feature engineering and regression model optimisation",
+      "Temporal validation and recommendation performance evaluation",
+      "Experiment tracking with MLflow",
+      "REST API developed with FastAPI",
+      "Interactive Streamlit application",
+      "Docker containerisation and automated CI/CD",
+      "Production API deployed on Render",
+    ],
+  }),
+
   createProject({
     title:
       "ThermoVision – Video Heatmap Processor",
@@ -508,11 +540,14 @@ const PROJECTS = [
     href:
       "https://thermovision-video-api.onrender.com/",
 
+    image: thermovisionImage,
+    imageFit: "cover",
+
     bullets: [
       "Video processing with Python, OpenCV and NumPy",
       "Pseudo-thermal heatmap generation",
       "Configurable image-processing parameters",
-      "Production deployment on Northflank",
+      "Production deployment on Render",
     ],
   }),
 
@@ -526,11 +561,14 @@ const PROJECTS = [
     href:
       "https://kerosene-flight-optimizator.onrender.com/",
 
+    image: keroseneImage,
+    imageFit: "cover",
+
     bullets: [
       "Aircraft fuel optimisation simulation",
       "Multi-aircraft comparison",
       "Weather and wind parameter integration",
-      "Python application deployed on Northflank",
+      "Python application deployed on Render",
     ],
   }),
 
@@ -689,6 +727,21 @@ const PROJECTS = [
    ========================================================= */
 
 const TECHNOLOGIES = [
+  {
+    src: "https://mms.businesswire.com/media/20261104661760/en/2958104/22/Render_logo_-_Black.jpg",
+    alt: "Render",
+    href: "https://render.com/",
+    h: 110,
+  },
+
+
+  {
+    src: "https://www.ibm.com/content/dam/worldwide-content/creative-assets/s-migr/ul/g/81/11/huggingface-logo-venture.png",
+    alt: "Hugging Face",
+    href: "https://huggingface.co/",
+    h: 110,
+  },
+
   {
     src:
       optimizedPython,
@@ -1255,10 +1308,12 @@ function App() {
           <div className="projects">
 
             {PROJECTS.map((project) => (
+              
               <ProjectCard
                 key={project.title}
                 project={project}
               />
+
             ))}
 
           </div>
