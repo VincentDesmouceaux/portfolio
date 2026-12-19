@@ -709,3 +709,43 @@ img {
   outline: 3px solid #ffffff;
   outline-offset: 3px;
 }
+
+/* Full-bleed project screenshots */
+.project-cover[data-fit="cover"] {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  object-fit: cover;
+  object-position: center;
+}
+
+
+/* CLOUD LOGOS ADJUSTMENT */
+
+.tech-link:has(img[alt="Render"]),
+.tech-link:has(img[alt="Hugging Face"]) {
+  overflow: hidden;
+}
+
+.tech-logo[alt="Render"] {
+  transform: none;
+  object-fit: contain;
+  padding: 22px 35px;
+}
+
+.tech-logo[alt="Hugging Face"] {
+  transform: none;
+  object-fit: contain;
+  padding: 16px 30px;
+}
+
+/* MACHINE LEARNING PROJECTS */
+
+.projects > .project:nth-child(-n+3) {
+  border: 2px solid #bfc4ff;
+}
+
+.projects > .project:nth-child(-n+3) .project-type {
+  color: #5355a5;
+}
