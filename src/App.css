@@ -729,15 +729,15 @@ img {
 }
 
 .tech-logo[alt="Render"] {
-  transform: scale(2.2);
+  transform: none;
   object-fit: contain;
-  transform-origin: center;
+  padding: 22px 35px;
 }
 
 .tech-logo[alt="Hugging Face"] {
-  transform: scale(2.2);
+  transform: none;
   object-fit: contain;
-  transform-origin: center;
+  padding: 16px 30px;
 }
 
 /* MACHINE LEARNING PROJECTS */

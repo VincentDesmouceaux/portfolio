@@ -108,7 +108,7 @@ const localImageDimensions = {
 const thumb = (url) =>
   `https://s.wordpress.com/mshots/v1/${encodeURIComponent(url)}?w=1200`;
 
-const localPlaceholder = (label, width, height) => {
+export const localPlaceholder = (label, width, height) => {
   const safeLabel = String(label).replace(
     /[&<>"']/g,
     (character) => ({
