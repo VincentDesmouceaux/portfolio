@@ -1123,7 +1123,7 @@ const CONTACT = {
 
   icons: {
     mail:
-      `${process.env.PUBLIC_URL}/icons/mail.svg`,
+      `${import.meta.env.BASE_URL.replace(/\/$/, "")}/icons/mail.svg`,
 
     linkedin:
       optimizedLinkedinSocial,

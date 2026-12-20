@@ -1,22 +1,22 @@
 import ReactDOM from "react-dom/client";
 
-jest.mock("react-dom/client", () => ({
+vi.mock("react-dom/client", () => ({
   __esModule: true,
   default: {
-    createRoot: jest.fn(),
+    createRoot: vi.fn(),
   },
 }));
 
-test("initializes and renders the React application", () => {
+test("initializes and renders the React application", async () => {
   document.body.innerHTML = '<div id="root"></div>';
 
-  const render = jest.fn();
+  const render = vi.fn();
 
   ReactDOM.createRoot.mockReturnValue({
     render,
   });
 
-  require("./index");
+  await import("./index");
 
   expect(ReactDOM.createRoot).toHaveBeenCalledWith(
     document.getElementById("root")
