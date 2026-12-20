@@ -42,10 +42,10 @@ beforeEach(() => {
   observerCallback = undefined;
   motionCallback = undefined;
 
-  observe = jest.fn();
-  disconnect = jest.fn();
+  observe = vi.fn();
+  disconnect = vi.fn();
 
-  global.IntersectionObserver = jest.fn((callback) => {
+  global.IntersectionObserver = vi.fn(function (callback) {
     observerCallback = callback;
 
     return {
@@ -56,25 +56,25 @@ beforeEach(() => {
 
   mediaQuery = {
     matches: false,
-    addEventListener: jest.fn((event, callback) => {
+    addEventListener: vi.fn((event, callback) => {
       motionCallback = callback;
     }),
-    removeEventListener: jest.fn(),
+    removeEventListener: vi.fn(),
   };
 
-  window.matchMedia = jest.fn(() => mediaQuery);
+  window.matchMedia = vi.fn(() => mediaQuery);
 
-  play = jest
+  play = vi
     .spyOn(HTMLMediaElement.prototype, "play")
     .mockResolvedValue(undefined);
 
-  pause = jest
+  pause = vi
     .spyOn(HTMLMediaElement.prototype, "pause")
     .mockImplementation(() => {});
 });
 
 afterEach(() => {
-  jest.restoreAllMocks();
+  vi.restoreAllMocks();
 
   global.IntersectionObserver = originalObserver;
   window.matchMedia = originalMatchMedia;

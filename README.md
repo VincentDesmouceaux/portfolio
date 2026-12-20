@@ -68,3 +68,15 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/d
 ### `yarn build` fails to minify
 
 This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+
+
+## Vite migration
+
+React 18 / Vite / Vitest. Node 22.12+ and Yarn Classic.
+
+- `yarn install --frozen-lockfile`
+- `yarn start` (port 3000)
+- `yarn test --coverage`
+- `yarn build` (output: build/)
+
+GitHub Actions runs unit tests and Chromium/WebKit E2E tests. Netlify publishes build/.
