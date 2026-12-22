@@ -67,19 +67,51 @@ export default function AnimatedVideo({
 
     if (!video) return;
 
-    if (shouldPlay) {
-      video.play()?.catch((error) => {
-        console.warn("[AnimatedVideo] Playback rejected", {
-          name: error.name,
-          message: error.message,
-          source: video.currentSrc,
-          readyState: video.readyState,
-          networkState: video.networkState,
+    let active = true;
+    let pending = false;
+
+    const startPlayback = () => {
+      if (!active || !shouldPlay || pending) return;
+
+      if (!video.paused) return;
+
+      pending = true;
+
+      Promise.resolve(video.play())
+        .catch((error) => {
+          if (!active) return;
+
+          console.warn("[AnimatedVideo] Playback rejected", {
+            name: error.name,
+            message: error.message,
+            source: video.currentSrc,
+            readyState: video.readyState,
+            networkState: video.networkState,
+          });
+        })
+        .finally(() => {
+          pending = false;
         });
-      });
+    };
+
+    if (shouldPlay) {
+      video.muted = true;
+      video.defaultMuted = true;
+
+      video.addEventListener("canplay", startPlayback);
+      video.addEventListener("loadeddata", startPlayback);
+
+      startPlayback();
     } else {
       video.pause();
     }
+
+    return () => {
+      active = false;
+
+      video.removeEventListener("canplay", startPlayback);
+      video.removeEventListener("loadeddata", startPlayback);
+    };
   }, [shouldPlay]);
 
   return (
@@ -97,7 +129,7 @@ export default function AnimatedVideo({
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="auto"
           aria-label={label}
         >
           {sources.map(({ src, type }) => (
