@@ -1,5 +1,8 @@
-import rawgOriginalImage from "./assets/projects/rawg-original.png";
-import netflixOriginalImage from "./assets/projects/netflix-original.png";
+import thumbnailNetflix from "./assets/projects/netflix.webp";
+import thumbnailRawg from "./assets/projects/rawg.webp";
+import thumbnailVinted from "./assets/projects/vinted.webp";
+
+
 
 import renderLocalLogo from "./assets/logos/render-local.svg";
 import huggingFaceLocalLogo from "./assets/logos/huggingface-local.svg";
@@ -71,8 +74,9 @@ const localLogoDimensions = {
 
 
 const localImageDimensions = {
-  [rawgOriginalImage]: { width: 3386, height: 1734 },
-  [netflixOriginalImage]: { width: 3394, height: 1750 },
+  [thumbnailNetflix]: { width: 1200, height: 619 },
+  [thumbnailRawg]: { width: 1200, height: 750 },
+  [thumbnailVinted]: { width: 1200, height: 750 },
   [agrirecoImage]: { width: 3438, height: 1926 },
   [keroseneImage]: { width: 1536, height: 860 },
   [thermovisionImage]: { width: 3418, height: 1914 },
@@ -697,10 +701,11 @@ const PROJECTS = [
       "Photo carousel",
       "Operation of an API",
     ],
-    image: netflixOriginalImage,
+    image: thumbnailNetflix,
   }),
 
   createProject({
+    image: thumbnailVinted,
     title: "Vinted Web",
 
     type: "Full-Stack project",
@@ -733,7 +738,7 @@ const PROJECTS = [
       "Search bar",
       "Filters",
     ],
-    image: rawgOriginalImage,
+    image: thumbnailRawg,
   }),
 
   createProject({
