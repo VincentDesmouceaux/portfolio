@@ -237,11 +237,23 @@ with sync_playwright() as playwright:
             )
         """)
 
-        page.wait_for_timeout(500)
+        try:
+            page.wait_for_function(
+                """() =>
+                    document.querySelectorAll(
+                        ".animated-video video"
+                    ).length === 0
+                """,
+                timeout=5000
+            )
+            removed = True
+        except Exception:
+            removed = False
 
         check(
             f"{device}: vidéos retirées hors écran",
-            page.locator(".animated-video video").count() == 0
+            removed,
+            page.locator(".animated-video video").count()
         )
 
         # Parcourir la page pour déclencher les images lazy.
